@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kirana Store Inventory Management System - Manage products, sales, purchases, and inventory for your grocery store">
+    <title>Kirana Store — Inventory Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">K</div>
+            <div>
+                <div class="sidebar-title">Kirana Store</div>
+                <div class="sidebar-subtitle">Inventory System</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <div class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+                    <span class="nav-icon"><i class="fas fa-th-large"></i></span> Dashboard
+                </div>
+                <div class="nav-item" data-page="products" onclick="navigateTo('products')">
+                    <span class="nav-icon"><i class="fas fa-box-open"></i></span> Products
+                </div>
+                <div class="nav-item" data-page="purchases" onclick="navigateTo('purchases')">
+                    <span class="nav-icon"><i class="fas fa-truck-loading"></i></span> Purchases
+                </div>
+                <div class="nav-item" data-page="sales" onclick="navigateTo('sales')">
+                    <span class="nav-icon"><i class="fas fa-cash-register"></i></span> Sales
+                </div>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">People</div>
+                <div class="nav-item" data-page="customers" onclick="navigateTo('customers')">
+                    <span class="nav-icon"><i class="fas fa-users"></i></span> Customers
+                </div>
+                <div class="nav-item" data-page="suppliers" onclick="navigateTo('suppliers')">
+                    <span class="nav-icon"><i class="fas fa-handshake"></i></span> Suppliers
+                </div>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Analytics</div>
+                <div class="nav-item" data-page="reports" onclick="navigateTo('reports')">
+                    <span class="nav-icon"><i class="fas fa-chart-bar"></i></span> Reports
+                </div>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Config</div>
+                <div class="nav-item" data-page="settings" onclick="navigateTo('settings')">
+                    <span class="nav-icon"><i class="fas fa-cog"></i></span> Settings
+                </div>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="btn-icon" id="menuToggle" onclick="toggleSidebar()" style="display:none;">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="globalSearch" placeholder="Search products, customers..." onkeyup="handleGlobalSearch(this.value)">
+            </div>
+        </header>
+
+        <div class="content-area" id="contentArea">
+            <!-- Dynamic page content loaded here -->
+        </div>
+    </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Modal</h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer" id="modalFooter"></div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/utils.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/products.js"></script>
+<script src="js/purchases.js"></script>
+<script src="js/sales.js"></script>
+<script src="js/customers.js"></script>
+<script src="js/suppliers.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>
